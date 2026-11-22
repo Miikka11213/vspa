@@ -2339,3 +2339,75 @@ h2 {
 .price-card .payment-note { margin-top: -10px; }
 .page-intro .suite-experience { font-size: .9rem; margin-top: 12px; }
 .booking-estimate .payment-note { font-size: .75rem; margin: 4px 0 14px; }
+
+.hero-contact a,
+.booking-intro-contact a,
+.hero-stats a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-contact a[href^="tel:"],
+.booking-intro-contact a[href^="tel:"] {
+  white-space: nowrap;
+  font-weight: 700;
+}
+.booking-intro-contact,
+.booking-hours {
+  display: block;
+  margin-top: 12px;
+}
+.booking-hours {
+  color: var(--accent);
+  font-size: .9rem;
+}
+#appointment-form {
+  scroll-margin-top: 16px;
+}
+.mobile-contact-bar {
+  display: none;
+}
+@media (max-width: 850px) {
+  html {
+    scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  body {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  .mobile-contact-bar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 35;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 20px #0004;
+  }
+  .mobile-contact-bar .button {
+    min-height: 52px;
+    padding: 12px 8px;
+    font-size: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .appointments-intro {
+    padding-block: 24px;
+  }
+  .appointments-intro .eyebrow {
+    margin-bottom: 10px;
+  }
+  .appointments-intro h1 {
+    font-size: clamp(1.7rem, 6.5vw, 2.1rem);
+  }
+  .appointments-intro p {
+    margin-top: 12px;
+    font-size: .9rem;
+    line-height: 1.5;
+  }
+  .booking-layout .booking-panel {
+    padding: 24px 20px;
+  }
+}

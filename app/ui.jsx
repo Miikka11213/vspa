@@ -27,7 +27,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="button small header-book" href="/schedule">
+        <a className="button small header-book" href={path === "/schedule" ? "#appointment-form" : "/schedule#appointment-form"}>
           Reserve a visit <span aria-hidden="true">↗</span>
         </a>
         <button

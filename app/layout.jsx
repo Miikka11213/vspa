@@ -96,6 +96,10 @@ export default async function RootLayout({ children }) {
               <span>Massage · Skincare · Body care</span>
             </div>
           </footer>
+          <nav className="mobile-contact-bar" aria-label="Contact V Spa">
+            <PhoneLink className="button">Call Now</PhoneLink>
+            <a className="button secondary" href={"sms:" + business.tel}>Text to Book</a>
+          </nav>
           <LocalPhotoLink />
         </PhotoProvider>
       </body>

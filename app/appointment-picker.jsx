@@ -55,7 +55,7 @@ export function AppointmentPicker() {
       setStatus(error.message || "Unable to send. Please try again or call the spa.");
     } finally { busy.current = false; setPending(false); }
   }
-  return <form className="booking-panel appointment-menu" method="post" onSubmit={submit}>
+  return <form id="appointment-form" className="booking-panel appointment-menu" method="post" onSubmit={submit}>
     <span className="eyebrow">Plan your appointment</span>
     <h2>Make it your own.</h2>
     <p>Choose your ritual, duration and finishing touches. Send us your preferred time and we’ll confirm your visit.</p>

@@ -23,9 +23,9 @@ export function SectionTitle({ eyebrow, title, text, link, label }) {
     </div>
   );
 }
-export function PageIntro({ eyebrow, title, text, subtitle }) {
+export function PageIntro({ eyebrow, title, text, subtitle, className = "" }) {
   return (
-    <div className="page-intro container">
+    <div className={`page-intro container ${className}`}>
       <span className="eyebrow">{eyebrow}</span>
       <h1>{title}</h1>
       {subtitle && <p className="suite-experience">{subtitle}</p>}
@@ -186,6 +186,9 @@ export function Home() {
               Toronto | Peaceful massage escape
             </span>
             <h1>Massage spa in Midtown Toronto</h1>
+            <p className="hero-contact">
+              Call <PhoneLink /> or <a href={"sms:" + business.tel}>text us</a> for current availability.
+            </p>
             <h2>Attentive massage and body care in a calm, private setting.</h2>
             <p>
               Book a private relaxation massage at V Spa on Eglinton Avenue
@@ -224,7 +227,7 @@ export function Home() {
             <p>
               Private suites. Thoughtful care.
               <br />
-              Call or text to confirm your visit.
+              Call <PhoneLink /> or <a href={"sms:" + business.tel}>text us</a> to confirm your visit.
             </p>
           </aside>
         </div>
@@ -453,23 +456,18 @@ export function Appointments() {
   return (
     <>
       <PageIntro
+        className="appointments-intro"
         eyebrow="Appointments"
         title="Request a massage appointment in Midtown Toronto"
-        text="Choose a massage, four-hand ritual or spa package at V Spa on Eglinton West. Send your preferred service and time; our team will reply to confirm availability."
+        text={<>
+          Choose a massage, four-hand ritual or spa package at V Spa on Eglinton West. Send your preferred service and time; our team will reply to confirm availability.
+          <span className="booking-intro-contact">Call <PhoneLink /> or <a href={"sms:" + business.tel}>text us</a> for current availability.</span>
+          <span className="booking-hours">{business.hours}</span>
+        </>}
       />
       <section className="container section compact booking-layout">
-        <div>
-          <div className="availability-note">
-            <span className="eyebrow">OPEN EVERY DAY</span>
-            <h2>10 AM – 9 PM</h2>
-            <p>
-              Call or text for current availability. Same-day visits may be
-              available.
-            </p>
-          </div>
-          <WeeklyRoster />
-        </div>
         <AppointmentPicker />
+        <WeeklyRoster />
       </section>
       <FAQs />
     </>
