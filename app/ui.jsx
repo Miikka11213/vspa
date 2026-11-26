@@ -1,8 +1,89 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { SitePhoto } from "./photos";
 import { usePathname } from "next/navigation";
-import { navigation, services, business } from "./site-data";
+import { navigation, services, addons, business } from "./site-data";
+import { treatmentCategories } from "./treatment-categories";
+
+const serviceMenuGroups = [
+  ...treatmentCategories,
+  { id: "add-ons", title: "Spa Add-ons", options: addons },
+];
+
+function ServiceMenuLinks({ group, path }) {
+  return <ul className="service-treatment-links">
+    {group.options.map(service => <li key={service.slug}>
+      <a href={"/services/" + service.slug} aria-current={path === "/services/" + service.slug ? "page" : undefined}>
+        <span>{group.id === "four-hand" ? "Four-Hand Hot Stone & Oil Ritual" : service.title}</span>
+        {service.duration && <small>{service.duration}</small>}
+      </a>
+    </li>)}
+  </ul>;
+}
+
+function ServicesNavigation({ path }) {
+  const [expanded, setExpanded] = useState(false);
+  const [activeId, setActiveId] = useState(serviceMenuGroups[0].id);
+  const trigger = useRef(null);
+  const activeGroup = serviceMenuGroups.find(group => group.id === activeId);
+  return <div className="services-nav"
+    onMouseEnter={() => setExpanded(true)}
+    onMouseLeave={event => {
+      if (!event.currentTarget.contains(document.activeElement)) setExpanded(false);
+    }}
+    onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+    }}
+    onKeyDown={event => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        trigger.current.focus();
+        setExpanded(false);
+      }
+    }}>
+    <a ref={trigger} href="/services" aria-current={path.startsWith("/services") ? "page" : undefined}
+      aria-expanded={expanded} aria-controls="services-dropdown" onFocus={() => setExpanded(true)}>
+      Services <span aria-hidden="true">⌄</span>
+    </a>
+    {expanded && <div id="services-dropdown" className="services-dropdown">
+      <div className="service-categories" aria-label="Service categories">
+        {serviceMenuGroups.map(group => <button key={group.id} type="button"
+          aria-expanded={group.id === activeId} aria-controls="service-treatments"
+          onMouseEnter={() => setActiveId(group.id)} onFocus={() => setActiveId(group.id)}
+          onClick={() => setActiveId(group.id)}
+          onKeyDown={event => {
+            if (["ArrowRight", "Enter", " "].includes(event.key)) {
+              event.preventDefault();
+              document.querySelector("#service-treatments a").focus();
+            }
+          }}>
+          {group.title}<span aria-hidden="true">›</span>
+        </button>)}
+      </div>
+      <div id="service-treatments" className="service-treatments" onKeyDown={event => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          document.querySelector('.service-categories button[aria-expanded="true"]').focus();
+        }
+      }}>
+        <a className="service-category-link" href={"/services#" + activeGroup.id}>View {activeGroup.title} <span aria-hidden="true">↗</span></a>
+        <ServiceMenuLinks group={activeGroup} path={path} />
+      </div>
+    </div>}
+  </div>;
+}
+
+function MobileServicesNavigation({ path }) {
+  return <details className="mobile-services">
+    <summary>Services</summary>
+    <a href="/services">All services</a>
+    {serviceMenuGroups.map(group => <details key={group.id}>
+      <summary>{group.title}</summary>
+      <ServiceMenuLinks group={group} path={path} />
+    </details>)}
+  </details>;
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const path = usePathname();
@@ -17,7 +98,9 @@ export function Header() {
           <span>V Spa</span>
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {navigation.map(([label, href]) => (
+          {navigation.map(([label, href]) => href === "/services" ? (
+            <ServicesNavigation key={href} path={path} />
+          ) : (
             <a
               key={href}
               href={href}
@@ -49,7 +132,9 @@ export function Header() {
             if (e.key === "Escape") setOpen(false);
           }}
         >
-          {navigation.map(([label, href]) => (
+          {navigation.map(([label, href]) => href === "/services" ? (
+            <MobileServicesNavigation key={href} path={path} />
+          ) : (
             <a
               key={href}
               href={href}
