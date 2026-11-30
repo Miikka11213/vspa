@@ -39,3 +39,5 @@ October 19 Mona departure: removed Mona from the team page, homepage team list a
 November 2 Monday roster update: added Eliza alongside Ayasha, Bahar and Kim. Other days follow the existing roster in app/site-data.js.
 
 November 11 Google Ads website calls: added the owner-provided website call conversion to the existing Google tag. The site uses 647-857-1226 as the fallback and updates click-to-call links when Google supplies a forwarding number. Appointment request tracking remains separate. A qualifying ad-driven call must still be verified in Google Ads.
+
+November 30 Services navigation update: Body Grooming is a separate dropdown group immediately after Body Rituals & Therapy on desktop and mobile. Its four links are Men’s Body Grooming, Women’s Body Grooming, Back Grooming and Full Body Grooming. The first two target dedicated sections of the existing grooming guide; back and full-body retain their service pages. Spa Add-ons navigation now contains Body Scrub and Facial. Booking choices and prices are unchanged.

@@ -717,8 +717,8 @@ export function GuideDetail({ guide: g }) {
       <PageStructuredData item={g} kind="Article" />
       <PageIntro eyebrow={g.eyebrow || "The spa journal"} title={guideSeo[g.slug]?.[0] || g.title} text={g.intro || g.summary} />
       <article className="container section compact prose narrow">
-        {g.sections.map(([h, p]) => (
-          <section key={h}>
+        {g.sections.map(([h, p, id]) => (
+          <section key={h} id={id}>
             <h2>{h}</h2>
             {Array.isArray(p) ? <ul>{p.map(item => <li key={item}>{item}</li>)}</ul> : <p>{p}</p>}
           </section>

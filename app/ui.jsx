@@ -6,14 +6,24 @@ import { navigation, services, addons, business } from "./site-data";
 import { treatmentCategories } from "./treatment-categories";
 
 const serviceMenuGroups = [
-  ...treatmentCategories,
-  { id: "add-ons", title: "Spa Add-ons", options: addons },
+  treatmentCategories[0],
+  {
+    id: "body-grooming", title: "Body Grooming", href: "/body-grooming-toronto",
+    options: [
+      { slug: "mens-body-grooming", title: "Men’s Body Grooming", href: "/body-grooming-toronto#mens-body-grooming" },
+      { slug: "womens-body-grooming", title: "Women’s Body Grooming", href: "/body-grooming-toronto#womens-body-grooming" },
+      addons.find(service => service.slug === "back-shaving"),
+      { ...addons.find(service => service.slug === "full-body-shaving"), title: "Full Body Grooming" },
+    ],
+  },
+  ...treatmentCategories.slice(1),
+  { id: "add-ons", title: "Spa Add-ons", options: addons.filter(service => ["body-scrub", "facials"].includes(service.slug)) },
 ];
 
 function ServiceMenuLinks({ group, path }) {
   return <ul className="service-treatment-links">
     {group.options.map(service => <li key={service.slug}>
-      <a href={"/services/" + service.slug} aria-current={path === "/services/" + service.slug ? "page" : undefined}>
+      <a href={service.href || "/services/" + service.slug} aria-current={path === (service.href || "/services/" + service.slug) ? "page" : undefined}>
         <span>{group.id === "four-hand" ? "Four-Hand Hot Stone & Oil Ritual" : service.title}</span>
         {service.duration && <small>{service.duration}</small>}
       </a>
@@ -66,7 +76,7 @@ function ServicesNavigation({ path }) {
           document.querySelector('.service-categories button[aria-expanded="true"]').focus();
         }
       }}>
-        <a className="service-category-link" href={"/services#" + activeGroup.id}>View {activeGroup.title} <span aria-hidden="true">↗</span></a>
+        <a className="service-category-link" href={activeGroup.href || "/services#" + activeGroup.id}>View {activeGroup.title} <span aria-hidden="true">↗</span></a>
         <ServiceMenuLinks group={activeGroup} path={path} />
       </div>
     </div>}
